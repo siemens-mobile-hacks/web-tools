@@ -35,8 +35,8 @@ importers:
         specifier: ^0.1.4
         version: 0.1.4
       '@sie-js/flasher':
-        specifier: github:siemens-mobile-hacks/sieflasher#path:core&1049243461991ec5a4839051a985fa08307d992e
-        version: https://codeload.github.com/siemens-mobile-hacks/sieflasher/tar.gz/1049243461991ec5a4839051a985fa08307d992e#path:core
+        specifier: github:siemens-mobile-hacks/sieflasher#path:core&295cea020b2655be005a242ed70b504617efa84f
+        version: https://codeload.github.com/siemens-mobile-hacks/sieflasher/tar.gz/295cea020b2655be005a242ed70b504617efa84f#path:core
       '@sie-js/fw':
         specifier: ^1.3.0
         version: 1.3.0
@@ -1039,8 +1039,8 @@ packages:
     resolution: {integrity: sha512-35bw8PrfpyZh+dKaGiy6QgyJKK4rKTPph2Z0M8DUbypDr3UzXdIMYRIi1GvoFwhzaeCOGyqE3/lFdw+yqMYCTA==}
     engines: {node: '>=20'}
 
-  '@sie-js/flasher@https://codeload.github.com/siemens-mobile-hacks/sieflasher/tar.gz/1049243461991ec5a4839051a985fa08307d992e#path:core':
-    resolution: {gitHosted: true, path: core, tarball: https://codeload.github.com/siemens-mobile-hacks/sieflasher/tar.gz/1049243461991ec5a4839051a985fa08307d992e}
+  '@sie-js/flasher@https://codeload.github.com/siemens-mobile-hacks/sieflasher/tar.gz/295cea020b2655be005a242ed70b504617efa84f#path:core':
+    resolution: {gitHosted: true, integrity: sha512-8B0a0qtwjMsdxzS9UCXCE00X2xwTCbuCx0g4iLRARBjf3Tw/BVgdxSvV+Iep+ZKQ7nKJs7Ppm02h4y5BJllydA==, tarball: https://codeload.github.com/siemens-mobile-hacks/sieflasher/tar.gz/295cea020b2655be005a242ed70b504617efa84f}
     version: 0.1.0
 
   '@sie-js/fw@1.3.0':
@@ -3388,7 +3388,7 @@ snapshots:
 
   '@sie-js/ffs@0.1.4': {}
 
-  '@sie-js/flasher@https://codeload.github.com/siemens-mobile-hacks/sieflasher/tar.gz/1049243461991ec5a4839051a985fa08307d992e#path:core':
+  '@sie-js/flasher@https://codeload.github.com/siemens-mobile-hacks/sieflasher/tar.gz/295cea020b2655be005a242ed70b504617efa84f#path:core':
     dependencies:
       '@sie-js/vkp': 2.0.2
       debug: 4.4.3
