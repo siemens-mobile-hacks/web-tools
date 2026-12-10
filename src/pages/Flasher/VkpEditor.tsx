@@ -1,4 +1,4 @@
-import { Component, For, createEffect, createMemo, on } from 'solid-js';
+import { Component, For, Show, createEffect, createMemo, on } from 'solid-js';
 import { Box } from '@suid/material';
 import { useTheme } from '@suid/material/styles';
 import { tokenizeVkp } from '@/pages/Flasher/vkpHighlight';
@@ -12,6 +12,11 @@ import { tokenizeVkp } from '@/pages/Flasher/vkpHighlight';
 //   - comments (; // # /* */) - gray
 //   - old data (first group after "address:") - red
 //   - new data (second group, or the only group) - green
+//
+// Rendering thousands of colored spans is too slow, so longer patches are
+// shown as plain text.
+
+const MAX_HIGHLIGHT_LENGTH = 5000;
 
 export interface VkpEditorProps {
 	value: string;
@@ -32,7 +37,8 @@ export const VkpEditor: Component<VkpEditorProps> = (props) => {
 		plain: theme.palette.text.primary,
 	}));
 
-	const tokens = createMemo(() => tokenizeVkp(props.value));
+	const highlight = createMemo(() => props.value.length <= MAX_HIGHLIGHT_LENGTH);
+	const tokens = createMemo(() => highlight() ? tokenizeVkp(props.value) : []);
 
 	let textareaRef: HTMLTextAreaElement | undefined;
 	let highlightRef: HTMLPreElement | undefined;
@@ -53,9 +59,12 @@ export const VkpEditor: Component<VkpEditorProps> = (props) => {
 	createEffect(on(() => props.value, resize, { defer: false }));
 
 	const onScroll = () => {
-		if (highlightRef && textareaRef)
+		if (highlightRef && textareaRef && highlight())
 			highlightRef.scrollTop = textareaRef.scrollTop;
 	};
+
+	// The highlight layer is recreated with scrollTop 0 when a patch shrinks below the limit.
+	createEffect(on(highlight, (shown) => shown && onScroll()));
 
 	const sharedSx = {
 		margin: 0,
@@ -96,25 +105,27 @@ export const VkpEditor: Component<VkpEditorProps> = (props) => {
 				'&:focus-within': { borderColor: theme.palette.primary.main },
 			}}
 		>
-			<Box
-				ref={highlightRef}
-				component="pre"
-				aria-hidden
-				sx={{
-					...sharedSx,
-					position: 'absolute',
-					inset: 0,
-					overflow: 'hidden',
-					pointerEvents: 'none',
-					color: kindColors().plain,
-				}}
-			>
-				<For each={tokens()}>{(t) =>
-					<Box component="span" sx={{ color: kindColors()[t.kind] }}>{t.text}</Box>
-				}</For>
-				{/* A textarea shows an empty last line after a trailing newline, a <pre> does not. */}
-				{'\n'}
-			</Box>
+			<Show when={highlight()}>
+				<Box
+					ref={highlightRef}
+					component="pre"
+					aria-hidden
+					sx={{
+						...sharedSx,
+						position: 'absolute',
+						inset: 0,
+						overflow: 'hidden',
+						pointerEvents: 'none',
+						color: kindColors().plain,
+					}}
+				>
+					<For each={tokens()}>{(t) =>
+						<Box component="span" sx={{ color: kindColors()[t.kind] }}>{t.text}</Box>
+					}</For>
+					{/* A textarea shows an empty last line after a trailing newline, a <pre> does not. */}
+					{'\n'}
+				</Box>
+			</Show>
 			<Box
 				component="textarea"
 				ref={textareaRef}
@@ -132,7 +143,7 @@ export const VkpEditor: Component<VkpEditorProps> = (props) => {
 					resize: 'none',
 					outline: 'none',
 					background: 'transparent',
-					color: 'transparent',
+					color: highlight() ? 'transparent' : kindColors().plain,
 					caretColor: kindColors().plain,
 					'&::placeholder': {
 						color: theme.palette.text.secondary,
